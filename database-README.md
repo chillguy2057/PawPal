@@ -40,4 +40,16 @@ Migratsioonid
 Kõik migratsioonid asuvad supabase/migrations/ kaustas, käivitatud Supabase SQL Editori kaudu, kuupäeva-prefiksiga failinimedes (YYYYMMDD_kirjeldus.sql).
 
 Row Level Security (RLS)
-TODO: kirjeldada, millised RLS reeglid on igale tabelile seatud — see tehakse viimasena, kui kõik tabelid on lõplikud.
+RLS on sisse lülitatud kõigil tabelitel (vt supabase/migrations/20261202_enable_rls_policies.sql).
+
+profiles – kõigile loetav, iga kasutaja saab kirjutada ainult enda rida
+provider_profiles – kõigile loetav, ainult vastav provider saab kirjutada
+animal_categories – kõigile loetav, kirjutamine ainult migratsioonide kaudu
+services – kõigile loetav, ainult vastav provider saab kirjutada
+service_animal_categories – kõigile loetav, ainult selle teenuse provider saab muuta
+availability – kõigile loetav, ainult vastav provider saab kirjutada
+pets – loetav omanikule ja providerile, kellel on selle loomaga broneering; kirjutada saab ainult omanik
+bookings – loetav/kirjutatav ainult kahele osapoolele (owner, provider); owner loob broneeringu
+booking_pets – loetav mõlemale osapoolele, ainult owner saab loomi broneeringuga siduda
+reviews – kõigile loetav (usaldusväärsuse läbipaistvuse jaoks), kirjutada saab ainult broneeringu owner pärast staatust completed
+messages – loetav/kirjutatav ainult saatjale ja saajale
