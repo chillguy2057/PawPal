@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Become a provider — PawPal</title><link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"></head><body>
+<main class="wrap"><section style="max-width:700px;margin:32px auto"><h1>Become a provider</h1><form id="provider-form" class="card">
+<div class="field"><label>Bio</label><textarea name="bio" rows="4"></textarea></div><div class="field"><label>Service radius (km)</label><input name="service_radius_km" type="number" min="1"></div>
+<div class="field"><label>Search location (OpenStreetMap)</label><div class="search-row"><input id="location-search" placeholder="Search city, address or area"><button id="location-search-button" type="button">Search</button></div><div id="location-results"></div></div>
+<input type="hidden" name="latitude"><input type="hidden" name="longitude"><div class="field"><label>Location label</label><input name="location_label" readonly></div>
+<button type="submit">Save provider profile</button><p id="provider-error" class="err"></p></form></section></main>
+<script type="module" src="/js/header.js"></script><script type="module" src="/js/become-provider.js"></script></body></html>

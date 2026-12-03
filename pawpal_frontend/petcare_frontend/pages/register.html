@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Register — PawPal</title><link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"></head>
+<body>
+<header class="pp"><div class="wrap"><a class="logo" href="/">Paw<span>Pal</span></a></div></header>
+<main class="wrap"><section style="max-width:480px;margin:48px auto"><h1>Create account</h1><form id="register-form" class="card" novalidate>
+<div class="field"><label for="email">Email <span class="req">required</span></label><input id="email" name="email" type="email"><div class="err" data-error-for="email"></div></div>
+<div class="field"><label for="password">Password <span class="req">required</span></label><input id="password" name="password" type="password"><div class="err" data-error-for="password"></div></div>
+<div class="grid2"><div class="field"><label for="first_name">First name <span class="req">required</span></label><input id="first_name" name="first_name"><div class="err" data-error-for="first_name"></div></div><div class="field"><label for="last_name">Last name <span class="req">required</span></label><input id="last_name" name="last_name"><div class="err" data-error-for="last_name"></div></div></div>
+<div class="field"><label for="role">Role <span class="req">required</span></label><select id="role" name="role"><option value="">Choose a role</option><option value="owner">Owner</option><option value="caretaker">Caretaker</option><option value="both">Both</option></select><div class="err" data-error-for="role"></div></div>
+<button type="submit">Create account</button><p id="auth-error" class="err"></p>
+</form><p class="sub" style="text-align:center;margin-top:16px">Already have an account? <a href="/pages/login.html">Log in</a></p></section></main>
+<script type="module" src="/js/register.js"></script>
+</body></html>

@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pet — PawPal</title><link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"></head><body>
+<header class="pp"><div class="wrap"><a class="logo" href="/">Paw<span>Pal</span></a></div></header>
+<main class="wrap"><section style="max-width:600px;margin:48px auto"><h1>Pet details</h1><form id="pet-form" class="card" novalidate>
+<div class="field"><label for="name">Pet name <span class="req">required</span></label><input id="name" name="name"><div class="err" data-error-for="name"></div></div>
+<div class="grid2"><div class="field"><label for="animal_type">Animal type <span class="req">required</span></label><select id="animal_type" name="animal_type"><option value="">Choose</option><option value="dog">Dog</option><option value="cat">Cat</option><option value="bird">Bird</option><option value="small_mammal">Small mammal</option><option value="reptile">Reptile</option><option value="other">Other</option></select><div class="err" data-error-for="animal_type"></div></div><div class="field"><label for="category_id">Category <span class="req">required</span></label><select id="category_id" name="category_id"><option value="">Choose</option></select><div class="err" data-error-for="category_id"></div></div></div>
+<div class="field"><label for="notes">Notes <span class="sub">optional</span></label><textarea id="notes" name="notes" rows="4"></textarea></div><button type="submit">Save pet</button><p id="form-error" class="err"></p>
+</form></section></main><script type="module" src="/js/pet-form.js"></script></body></html>

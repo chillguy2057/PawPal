@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Request booking — PawPal</title><link rel="stylesheet" href="/css/tokens.css"><link rel="stylesheet" href="/css/base.css"></head><body>
+<header class="pp"><div class="wrap"><a class="logo" href="/">Paw<span>Pal</span></a></div></header>
+<main class="wrap"><section style="max-width:700px;margin:48px auto"><h1>Request booking</h1><form id="booking-form" class="card" novalidate>
+<h2>Step 1 — Service</h2><div class="field"><label for="service_id">Service <span class="req">required</span></label><select id="service_id" name="service_id"><option value="">Choose a service</option></select><div class="err" data-error-for="service_id"></div></div>
+<h2>Step 2 — Time</h2><div class="field"><label for="slot_id">Availability slot <span class="req">required</span></label><select id="slot_id" name="slot_id"><option value="">Choose a slot</option></select></div><div class="grid2"><div class="field"><label for="start_time">Start time <span class="req">required</span></label><input id="start_time" name="start_time" type="datetime-local"><div class="err" data-error-for="start_time"></div></div><div class="field"><label for="end_time">End time <span class="req">required</span></label><input id="end_time" name="end_time" type="datetime-local"><div class="err" data-error-for="end_time"></div></div></div>
+<h2>Step 3 — Pets</h2><fieldset id="pet-options" style="border:0;padding:0"><legend>Select at least one <span class="req">required</span></legend></fieldset><div class="err" data-error-for="pet_ids"></div>
+<button type="submit">Send booking request</button><p id="form-error" class="err"></p>
+</form></section></main><script type="module" src="/js/booking-form.js"></script></body></html>

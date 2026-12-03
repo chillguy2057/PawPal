@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawPal — wireframes: search, provider profile, booking request</title>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/base.css">
+<style>
+  /* Wireframe-only chrome. Colours still come from tokens.css — nothing new here. */
+  .wf-page { margin-bottom: 40px; }
+  .wf-note { border-left: 3px solid var(--pp-accent); padding-left: 10px; margin: 10px 0 16px; }
+  .frame {
+    border: 1px dashed var(--pp-border);
+    border-radius: var(--pp-radius);
+    padding: 12px;
+    background: var(--pp-surface);
+  }
+  .ph { background: var(--pp-surface-2); border-radius: var(--pp-radius-sm); color: var(--pp-text-faint);
+        font-size: .8rem; padding: 10px; margin-bottom: 8px; text-align: center; }
+  .bar { display: flex; gap: 8px; align-items: center; }
+  .bar > * { flex: 1; }
+  .chip { display: inline-block; border: 1px solid var(--pp-border); border-radius: 999px;
+          padding: 3px 10px; font-size: .78rem; color: var(--pp-text-muted); margin: 0 6px 6px 0; }
+  .req { color: var(--pp-danger); font-size: .78rem; }
+  .opt { color: var(--pp-text-faint); font-size: .78rem; }
+  table.wf { width: 100%; border-collapse: collapse; font-size: .85rem; }
+  table.wf th, table.wf td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--pp-border); }
+  table.wf th { color: var(--pp-text-muted); font-weight: 500; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 520px) { .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="pp"><div class="wrap">
+  <a class="logo" href="#">Paw<span>Pal</span></a>
+  <nav class="pp">
+    <a href="#" aria-current="page">Search</a><a href="#">My Pets</a><a href="#">My Bookings</a><a href="#">Log in</a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+  <h1>PawPal — wireframes</h1>
+  <p class="sub">Layout and required fields, agreed before implementation. Grey blocks are placeholders, not final content.</p>
+
+  <!-- ============================ 1. SEARCH ============================ -->
+  <section class="wf-page">
+    <h2>1 · Provider search page</h2>
+    <div class="wf-note">
+      <strong>Layout intent.</strong> Filters stay pinned above the results so they are reachable one-handed.
+      List and map are the same result set in two views — the toggle never refetches.
+      Cards show price and distance because those are the two things owners sort by.
+    </div>
+
+    <div class="frame">
+      <div class="bar">
+        <input type="search" placeholder="Search by name, service or pet type">
+        <button style="width:auto">Go</button>
+      </div>
+
+      <div style="margin:10px 0 6px">
+        <span class="chip">Service: Walking ▾</span>
+        <span class="chip">Category: All ▾</span>
+        <span class="chip">Distance: 5 km ▾</span>
+        <span class="chip">Price: €—€ ▾</span>
+      </div>
+
+      <div class="bar" style="margin-bottom:10px">
+        <button class="ghost" style="width:auto">☰ List</button>
+        <button class="ghost" style="width:auto">🗺 Map</button>
+        <span class="badge">Sort: Recommended ▾</span>
+      </div>
+
+      <div class="ph">MAP — pins for nearby providers (OpenStreetMap)</div>
+
+      <div class="card">
+        <strong>Provider name</strong> <span class="badge">★ 4.8 · 32 reviews</span>
+        <p class="badge" style="margin:4px 0 8px">Dog walking · Õismäe, Tallinn · 2.1 km</p>
+        <p class="badge" style="margin:0">From €12 / 30 min</p>
+        <button style="width:auto;margin-top:10px">View profile</button>
+      </div>
+      <div class="card"><div class="ph">CARD — repeated per provider</div></div>
+    </div>
+
+    <table class="wf">
+      <tr><th>Element</th><th>Source</th><th>Rule</th></tr>
+      <tr><td>Provider card</td><td><code>provider_profiles</code> + <code>profiles</code></td><td>Name, location_label, service_radius_km</td></tr>
+      <tr><td>Rating</td><td><code>reviews</code></td><td>Average; hidden at zero reviews</td></tr>
+      <tr><td>From-price</td><td><code>services.price</code></td><td>Minimum across the provider's services</td></tr>
+      <tr><td>Filters</td><td><code>service_animal_categories</code></td><td>Category filter matches any accepted category</td></tr>
+    </table>
+  </section>
+
+  <!-- ======================= 2. PROVIDER PROFILE ======================= -->
+  <section class="wf-page">
+    <h2>2 · Single provider profile page</h2>
+    <div class="wf-note">
+      <strong>Layout intent.</strong> Bio and location first, then services (the action), then availability,
+      then reviews. Reviews are a trust signal placed after the decision material, not before it.
+      The booking CTA is one button per service row so the service choice is never ambiguous.
+    </div>
+
+    <div class="frame">
+      <div class="ph">HEADER — avatar, name, ★ rating, location_label, verification badges</div>
+      <div class="card">
+        <strong>Bio</strong>
+        <p class="badge">Free text from provider_profiles.bio</p>
+      </div>
+
+      <h2 style="margin-top:14px">Services</h2>
+      <div class="card">
+        <div class="bar"><strong>Dog walking</strong><button style="width:auto">Request booking</button></div>
+        <p class="badge" style="margin:6px 0 0">€12 · 30 min · up to 3 animals · accepts dog, cat</p>
+      </div>
+      <div class="card"><div class="ph">SERVICE ROW — repeated per service</div></div>
+
+      <h2 style="margin-top:14px">Availability</h2>
+      <div class="card">
+        <span class="chip">Mon 08:00–18:00</span><span class="chip">Tue 08:00–18:00</span>
+        <span class="chip">Sat 10:00–14:00</span>
+      </div>
+
+      <h2 style="margin-top:14px">Reviews</h2>
+      <div class="card">
+        <strong>★★★☆☆ 3.0</strong> <span class="badge">Reviewer name · date</span>
+        <p class="badge" style="margin:6px 0 0">Comment text from reviews.comment</p>
+      </div>
+      <div class="card"><div class="ph">REVIEW — repeated, newest first</div></div>
+
+      <h2 style="margin-top:14px">Message this provider</h2>
+      <div class="card">
+        <p class="badge" style="margin:0 0 8px">Only available once a booking exists between you.</p>
+        <button class="ghost">Open booking thread</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 3. BOOKING REQUEST ======================= -->
+  <section class="wf-page">
+    <h2>3 · Booking request form</h2>
+    <div class="wf-note">
+      <strong>Layout intent.</strong> A three-step order that mirrors the decision: which service, when, which pets.
+      Each step is a field group, not a separate page — the whole request is reviewable at once before submitting.
+      Required markers match <code>validateBooking()</code> exactly; nothing else is required.
+    </div>
+
+    <div class="frame">
+      <div class="card">
+        <strong>Step 1 — Service</strong>
+        <div class="field" style="margin-top:10px">
+          <label>Service <span class="req">required</span></label>
+          <select name="service_id"><option>Choose a service…</option></select>
+          <div class="err" data-error-for="service_id"></div>
+          <div class="hint">Shows type, price, duration and max animals for the chosen service.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <strong>Step 2 — Time</strong>
+        <div class="field" style="margin-top:10px">
+          <label>Availability slot <span class="req">required</span></label>
+          <select name="slot_id"><option>Choose a slot…</option></select>
+          <div class="hint">Only the provider's existing availability rows are listed, so the slot can never fall outside the window.</div>
+        </div>
+        <div class="grid2">
+          <div class="field">
+            <label>Start time <span class="req">required</span></label>
+            <input name="start_time" type="datetime-local" aria-invalid="true">
+            <div class="err" data-error-for="start_time">Start time must be in the future.</div>
+          </div>
+          <div class="field">
+            <label>End time <span class="req">required</span></label>
+            <input name="end_time" type="datetime-local" aria-invalid="true">
+            <div class="err" data-error-for="end_time">End time must be after the start time.</div>
+          </div>
+        </div>
+        <p class="badge" style="margin:0">Rules: start &lt; end · start &gt; now · range inside the chosen slot.</p>
+      </div>
+
+      <div class="card">
+        <strong>Step 3 — Pets</strong>
+        <p class="badge">At least one <span class="req">required</span></p>
+        <ul class="petpick" style="margin-top:8px">
+          <li><input type="checkbox"><label>Muki <span class="badge">cat</span></label></li>
+          <li><input type="checkbox"><label>Rex <span class="badge">dog</span></label></li>
+        </ul>
+        <div class="err" data-error-for="pet_ids">Select at least one pet.</div>
+        <div class="hint">Only the owner's own pets are listed; each becomes a row in booking_pets.</div>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label>Note to provider <span class="opt">optional</span></label>
+          <textarea name="note" rows="3" placeholder="Anything the provider should know"></textarea>
+        </div>
+        <div class="field">
+          <label>Agreed price</label>
+          <input name="agreed_price" readonly value="€12.00">
+        </div>
+        <button>Send booking request</button>
+      </div>
+    </div>
+
+    <table class="wf">
+      <tr><th>Field</th><th>Required</th><th>Validation rule</th></tr>
+      <tr><td>service_id</td><td class="req">yes</td><td>Must reference a service of this provider</td></tr>
+      <tr><td>start_time</td><td class="req">yes</td><td>Parses · strictly after now</td></tr>
+      <tr><td>end_time</td><td class="req">yes</td><td>Parses · strictly after start_time</td></tr>
+      <tr><td>pet_ids</td><td class="req">yes</td><td>≥ 1 non-blank id → ≥ 1 row in booking_pets</td></tr>
+      <tr><td>slot</td><td class="req">yes</td><td>start ≥ slot.start and end ≤ slot.end</td></tr>
+      <tr><td>note</td><td class="opt">no</td><td>—</td></tr>
+      <tr><td>agreed_price</td><td class="opt">auto</td><td>Derived from services.price</td></tr>
+    </table>
+  </section>
+
+  <p class="sub">All three screens are static layouts — no interaction wired yet. Field names match
+  <code>js/validate.js</code>, so implementing them is a matter of attaching the existing modules.</p>
+</div>
+
+</body>
+</html>

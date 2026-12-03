@@ -1,0 +1,34 @@
+/* PawPal design tokens — the colour scheme lives here and nowhere else.
+   Seed value #0b0e13 is the theme-color declared in the project's index.html.
+   Every other file consumes these variables; no page defines its own colours. */
+
+:root {
+  /* Surfaces — dark, mobile-first */
+  --pp-bg:            #0b0e13;
+  --pp-surface:       #131822;
+  --pp-surface-2:     #1b2230;
+  --pp-border:        #263041;
+
+  /* Text */
+  --pp-text:          #eef2f8;
+  --pp-text-muted:    #9aa7bd;
+  --pp-text-faint:    #6b7789;
+
+  /* Accent */
+  --pp-accent:        #4fd1a5;
+  --pp-accent-hover:  #3dbe94;
+  --pp-accent-ink:    #06231b;
+
+  /* States */
+  --pp-danger:        #f2708c;
+  --pp-danger-ink:    #2a0d14;
+  --pp-warn:          #e8b45c;
+  --pp-success:       #4fd1a5;
+
+  /* Type */
+  --pp-font:  system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --pp-radius: 12px;
+  --pp-radius-sm: 8px;
+  --pp-gap: 12px;
+  --pp-maxw: 640px;
+}
