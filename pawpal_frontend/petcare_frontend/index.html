@@ -1,14 +1,56 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b0e13" />
-    <meta name="description" content="PawPal pet care marketplace front-end demo." />
-    <title>PawPal — Pet care, closer to home</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0e13">
+    <title>PawPal — Pet care nearby</title>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/base.css">
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <header class="pp">
+      <div class="wrap">
+        <a class="logo" href="/">Paw<span>Pal</span></a>
+        <nav class="pp" id="main-nav" aria-label="Main navigation">
+          <a href="/" aria-current="page">Search</a>
+          <a href="/pages/my-pets.html">My Pets</a>
+          <a href="/pages/my-bookings.html">My Bookings</a>
+          <a href="/pages/login.html">Log in</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="hero">
+        <p class="eyebrow">PET CARE, CLOSE TO HOME</p>
+        <h1>Good care. <span>Peace of mind.</span></h1>
+        <p class="sub">Find trusted people nearby to walk, visit, or look after your pets.</p>
+      </section>
+      <section class="frame search-frame" aria-label="Provider search">
+        <div class="search-row">
+          <input id="provider-search" type="search" placeholder="Search by name, service or pet type">
+          <button id="provider-search-button">Search</button>
+        </div>
+        <div class="filters" aria-label="Filters">
+          <select id="category-filter" aria-label="Animal category"><option value="">All categories</option></select>
+          <select id="distance-filter" aria-label="Distance"><option value="5">Within 5 km</option><option value="10">Within 10 km</option></select>
+          <input id="min-price" type="number" min="0" placeholder="Min €" aria-label="Minimum price">
+          <input id="max-price" type="number" min="0" placeholder="Max €" aria-label="Maximum price">
+          <select id="provider-sort" aria-label="Sort providers"><option value="recommended">Recommended</option><option value="price">Lowest price</option><option value="distance">Nearest</option><option value="rating">Top rated</option></select>
+        </div>
+        <div class="view-toggle"><button type="button" id="list-view" class="selected">List</button><button type="button" id="map-view" class="ghost">Map</button></div>
+      </section>
+      <section>
+        <div class="section-heading">
+          <h2>Caregivers nearby</h2>
+          <span class="badge" id="result-count">Loading...</span>
+        </div>
+        <div id="provider-results" class="provider-grid"></div>
+        <div id="provider-map" class="provider-map" hidden></div>
+        <p id="provider-empty" class="sub" hidden>No providers match your search.</p>
+      </section>
+    </main>
+    <script type="module" src="/js/header.js"></script>
+    <script type="module" src="/js/search.js"></script>
   </body>
 </html>
