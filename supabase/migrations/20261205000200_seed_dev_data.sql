@@ -42,6 +42,20 @@ on conflict (id) do nothing;
 -- profiles rows for the 4 users above were created automatically by the
 -- handle_new_user trigger.
 
+-- Supabase Auth's email/password login looks the user up via auth.identities,
+-- not auth.users alone — without a matching identity row, signing in with
+-- these accounts fails. identities.id is reused as the user's own id, purely
+-- so this insert stays idempotent (ON CONFLICT DO NOTHING on a fixed id).
+insert into auth.identities (id, user_id, identity_data, provider, provider_id, last_sign_in_at, created_at, updated_at)
+select u.id, u.id, jsonb_build_object('sub', u.id::text, 'email', u.email), 'email', u.id::text, now(), now(), now()
+from (values
+  ('11111111-1111-1111-1111-111111111111'::uuid, 'owner.mari@example.test'),
+  ('22222222-2222-2222-2222-222222222222'::uuid, 'owner.jaan@example.test'),
+  ('33333333-3333-3333-3333-333333333333'::uuid, 'provider.anna@example.test'),
+  ('44444444-4444-4444-4444-444444444444'::uuid, 'provider.peeter@example.test')
+) as u(id, email)
+on conflict (id) do nothing;
+
 -- ----------------------------------------------------------------- pets --
 insert into pets (id, owner_id, name, animal_type, category_id, notes) values
   ('aaaaaaaa-0000-0000-0000-000000000001', '11111111-1111-1111-1111-111111111111',
