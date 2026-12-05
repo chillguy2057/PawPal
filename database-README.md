@@ -40,7 +40,7 @@ Migratsioonid
 Kõik migratsioonid asuvad supabase/migrations/ kaustas, käivitatud Supabase SQL Editori kaudu, kuupäeva-prefiksiga failinimedes (YYYYMMDD_kirjeldus.sql).
 
 Row Level Security (RLS)
-RLS on sisse lülitatud kõigil tabelitel (vt supabase/migrations/20261202_enable_rls_policies.sql).
+RLS on sisse lülitatud kõigil tabelitel (vt supabase/migrations/20261202000300_enable_rls_policies.sql).
 
 profiles – kõigile loetav, iga kasutaja saab kirjutada ainult enda rida
 provider_profiles – kõigile loetav, ainult vastav provider saab kirjutada
