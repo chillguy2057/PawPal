@@ -35,7 +35,7 @@ export async function newDb() {
 
 // Same ordering rule Supabase/psql glob use: plain filename sort.
 export function migrationFiles() {
-  return readdirSync(MIGRATIONS_DIR).filter((f) => f.endsWith('.sql')).sort();
+  return readdirSync(MIGRATIONS_DIR).filter((f) => f.endsWith('.sql') && !f.endsWith('_seed_dev_data.sql')).sort();
 }
 
 export async function applyMigrations(db, files = migrationFiles()) {
